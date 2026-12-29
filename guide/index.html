@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Command Guide</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Command Guide</h1>
+        <input
+          type="search"
+          id="search"
+          placeholder="Search commands..."
+          aria-label="Search commands"
+          autocomplete="off"
+        />
+      </header>
+
+      <nav class="categories" aria-label="Command categories">
+        <button data-category="essentials" class="active">Essentials</button>
+        <button data-category="navigation">Navigation</button>
+        <button data-category="git">Git</button>
+        <button data-category="development">Development</button>
+        <button data-category="system">System</button>
+        <button data-category="shortcuts">Shortcuts</button>
+      </nav>
+
+      <section id="commands" aria-live="polite"></section>
+    </main>
+  </body>
+</html>
