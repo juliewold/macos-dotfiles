@@ -149,6 +149,16 @@ const commands = [
   // Keyboard shortcuts
   {
     category: "shortcuts",
+    command: "⌘ + Shift + M",
+    title: "Open the quick menu",
+  },
+  {
+    category: "shortcuts",
+    command: "⌘ + Shift + H",
+    title: "Open the command guide",
+  },
+  {
+    category: "shortcuts",
     command: "Ctrl + R",
     title: "Search command history",
   },

@@ -12,3 +12,7 @@ window-padding-balance = true
 macos-titlebar-style = tabs
 window-theme = dark
 background-opacity = 1
+
+# Custom keyboard shortcuts
+keybind = super+shift+m=csi:99~
+keybind = super+shift+h=csi:98~
