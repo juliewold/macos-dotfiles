@@ -4,11 +4,21 @@ typeset -U path PATH
 # User-installed executables
 export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
 
-# Homebrew: Apple Silicon or Intel
+# Detect the Homebrew installation prefix
+DOTFILES_BREW_PREFIX=""
+
 if [[ -x /opt/homebrew/bin/brew ]]; then
-    path=(/opt/homebrew/bin /opt/homebrew/sbin "${path[@]}")
+    DOTFILES_BREW_PREFIX=/opt/homebrew
 elif [[ -x /usr/local/bin/brew ]]; then
-    path=(/usr/local/bin /usr/local/sbin "${path[@]}")
+    DOTFILES_BREW_PREFIX=/usr/local
+fi
+
+if [[ -n "$DOTFILES_BREW_PREFIX" ]]; then
+    path=(
+        "$DOTFILES_BREW_PREFIX/bin"
+        "$DOTFILES_BREW_PREFIX/sbin"
+        "${path[@]}"
+    )
 fi
 
 # Prioritize user binaries
