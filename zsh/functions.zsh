@@ -147,3 +147,8 @@ servers() {
     printf '%-8s %-16s %s\n' PORT PROCESS DIRECTORY
     print -r -- "$rows"
 }
+
+# Open the offline command guide
+guide() {
+    open "$DOTFILES_DIR/guide/index.html"
+}

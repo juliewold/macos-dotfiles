@@ -80,6 +80,7 @@ menu() {
                 _menu_row files 150 $'\xef\x81\xbc' "File manager"
                 _menu_row git 216 $'\xee\x9c\xa5' "Git status"
                 _menu_row servers 111 $'\xef\x88\xb3' "Local servers"
+                _menu_row guide 183 $'\xef\x84\x9c' "Command guide"
             } | _menu_select "Quick menu" "↵ Open   Esc Close"
         )" || return 0
 
@@ -95,6 +96,7 @@ menu() {
             files) y; return $? ;;
             git) gstat; return $? ;;
             servers) servers; return $? ;;
+            guide) guide; return $? ;;
         esac
     done
 }

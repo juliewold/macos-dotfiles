@@ -2,6 +2,12 @@ const commands = [
   // Navigation
   {
     category: "navigation",
+    command: "guide",
+    title: "Open the command guide",
+    essential: true,
+  },
+  {
+    category: "navigation",
     command: "menu",
     title: "Open the interactive menu",
     essential: true,
