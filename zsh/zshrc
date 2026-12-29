@@ -1,0 +1,5 @@
+# Resolve the repository location, including symbolic links
+export DOTFILES_DIR="${${(%):-%N}:A:h:h}"
+
+# Load the main configuration
+source "$DOTFILES_DIR/zsh/main.zsh"
