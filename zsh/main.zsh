@@ -7,6 +7,9 @@ source "$DOTFILES_DIR/zsh/tools.zsh"
 # Load command aliases
 source "$DOTFILES_DIR/zsh/aliases.zsh"
 
+# Load shell functions
+source "$DOTFILES_DIR/zsh/functions.zsh"
+
 # Display the welcome screen
 source "$DOTFILES_DIR/zsh/welcome.zsh"
 
