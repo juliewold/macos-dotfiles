@@ -10,6 +10,9 @@ source "$DOTFILES_DIR/zsh/aliases.zsh"
 # Load shell functions
 source "$DOTFILES_DIR/zsh/functions.zsh"
 
+# Load the project registry
+source "$DOTFILES_DIR/zsh/project-registry.zsh"
+
 # Display the welcome screen
 source "$DOTFILES_DIR/zsh/welcome.zsh"
 

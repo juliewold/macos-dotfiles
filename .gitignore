@@ -6,6 +6,7 @@
 local/
 *.local.zsh
 projects.zsh
+projects.conf
 
 # Secrets, keys and credentials
 .env
