@@ -4,6 +4,9 @@ source "$DOTFILES_DIR/zsh/env.zsh"
 # Initialize tools
 source "$DOTFILES_DIR/zsh/tools.zsh"
 
+# Load command aliases
+source "$DOTFILES_DIR/zsh/aliases.zsh"
+
 # Display the welcome screen
 source "$DOTFILES_DIR/zsh/welcome.zsh"
 
