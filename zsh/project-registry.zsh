@@ -19,3 +19,21 @@ _project_list() {
         printf '%s\t%s\n' "$name" "$directory"
     done < "$file"
 }
+
+# Show read-only Git status for configured projects
+gstat() {
+    local name directory branch changes
+
+    while IFS=$'\t' read -r name directory; do
+        git --no-optional-locks -C "$directory" rev-parse \
+            --is-inside-work-tree >/dev/null 2>&1 || continue
+
+        branch="$(git -C "$directory" branch --show-current)"
+        changes="$(git --no-optional-locks -C "$directory" status --porcelain)" || continue
+
+        printf '%-25s %-20s %s\n' \
+            "$name" \
+            "${branch:-Detached HEAD}" \
+            "$([[ -z "$changes" ]] && echo Clean || echo Modified)"
+    done < <(_project_list)
+}

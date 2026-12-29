@@ -13,6 +13,9 @@ source "$DOTFILES_DIR/zsh/functions.zsh"
 # Load the project registry
 source "$DOTFILES_DIR/zsh/project-registry.zsh"
 
+# Load the quick menu
+source "$DOTFILES_DIR/zsh/menu.zsh"
+
 # Display the welcome screen
 source "$DOTFILES_DIR/zsh/welcome.zsh"
 
