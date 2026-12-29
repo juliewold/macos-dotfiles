@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+._*
+
+# Local, personal configuration (never commit)
+local/
+*.local.zsh
+projects.zsh
+
+# Secrets, keys and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+*credential*
+*secret*
+.ssh/
+.netrc
+.npmrc
+.gitconfig
+*recovery-code*
+*recovery_code*
+
+# Shell history
+.zsh_history
+.bash_history
+.python_history
+.node_repl_history
+.*_history
+
+# Logs
+*.log
+logs/
+
+# Tooling and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
