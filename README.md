@@ -43,7 +43,6 @@ Existing configuration files are backed up under `~/.local/state/macos-dotfiles/
 | Ctrl + R        | Search command history  |
 | Ctrl + T        | Search files            |
 | Cmd + Space     | Open Raycast            |
-| Option + Space  | Open Spotlight          |
 | Ctrl + Opt + Cmd + T | Show or hide Ghostty as a quick terminal (needs Accessibility access) |
 
 ## Custom commands
