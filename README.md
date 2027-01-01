@@ -42,6 +42,7 @@ Existing configuration files are backed up under `~/.local/state/macos-dotfiles/
 | Cmd + T         | Open a new terminal tab |
 | Ctrl + R        | Search command history  |
 | Ctrl + T        | Search files            |
+| Ctrl + Opt + Cmd + T | Show or hide Ghostty as a quick terminal (needs Accessibility access) |
 
 ## Custom commands
 
@@ -56,6 +57,18 @@ Existing configuration files are backed up under `~/.local/state/macos-dotfiles/
 | `venv`     | Create or activate a Python environment     |
 | `jdk`      | Manage the active Java version              |
 | `reload`   | Reload the shell configuration              |
+| `cdf`      | Find a folder with fzf and go there         |
+| `mkcd`     | Create a folder (with subfolders) and enter it |
+| `newdir`   | Create a folder without changing directory  |
+| `newfile`  | Create a file in a folder and open it in VS Code |
+| `finder`   | Open a folder in Finder                     |
+
+`newfile` and `cdf` open a folder picker when you do not pass a folder. Existing
+files and folders are never overwritten.
+
+The quick menu (`Cmd + Shift + M`) also has a **Create** submenu for the same
+folder and file actions, and a **System** submenu with an overview, disk usage,
+local ports and btop.
 
 Python, Java, Node.js, Bun, and VS Code are optional development tools installed separately. The development server helper uses `jq` for package.json-based projects.
 
@@ -76,15 +89,32 @@ University|~/Documents/university
 
 Personal project paths are kept outside the repository.
 
+## Raycast
+
+`raycast/examples/` holds a template for a Raycast script command. Copy it to
+the Raycast script folder (`~/.config/raycast/scripts`), change the path, and
+refresh Raycast. Script commands only open apps or folders.
+
+Your own scripts contain personal paths, so they stay out of this repository.
+Keep them in `~/.config/macos-dotfiles/raycast/` instead, which is not tracked.
+
+## Personal settings outside the repository
+
+Project paths for the quick menu live in `~/.config/macos-dotfiles/projects.conf`
+(one `Name|path` per line), and personal Raycast scripts live in
+`~/.config/macos-dotfiles/raycast/`. Neither is in the repository.
+
 ## Repository structure
 
 ```text
 macos-dotfiles/
+├── bin/              # guide-check: verifies the command guide
 ├── config/
 │   ├── fastfetch/
 │   ├── ghostty/
 │   └── starship/
 ├── guide/
+├── raycast/examples/ # Template for a Raycast script command
 ├── zsh/
 ├── Brewfile
 ├── install.sh
