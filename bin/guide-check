@@ -1,0 +1,65 @@
+#!/bin/zsh
+# guide-check: verifies that every command listed in the command guide exists in this setup.
+# Run it after editing guide/app.js:  ~/Developer/macos-dotfiles/bin/guide-check
+# Read-only: it only looks commands up with `whence`, and never runs them.
+emulate -L zsh
+
+DOT=${DOTFILES_DIR:-$HOME/Developer/macos-dotfiles}
+GUIDE="$DOT/guide/app.js"
+
+[[ -r $GUIDE ]] || { echo "Cannot read $GUIDE"; exit 1; }
+
+# Load the setup (functions and aliases) without starting the welcome screen
+source "$DOT/zsh/main.zsh" >/dev/null 2>&1
+
+# Sanity check: a function or alias must exist for the command word
+has_word() {
+  whence -- "$1" >/dev/null 2>&1
+}
+
+# Check one command line, which may contain &&, ; and |
+check_line() {
+  local line=$1 seg first sub
+  local -a words
+  line=${line//&&/|}
+  line=${line//;/|}
+  for seg in ${(s:|:)line}; do
+    seg=${seg## }; seg=${seg%% }
+    [[ -z $seg ]] && continue
+    words=(${(z)seg})
+    first=${words[1]}
+    case $first in
+      git)
+        sub=${words[2]}
+        git help -a 2>/dev/null | grep -qw -- "$sub" || {
+          echo "git subcommand not found: $sub"; return 1
+        }
+        ;;
+      *)
+        has_word "$first" || { echo "missing: $first"; return 1; }
+        ;;
+    esac
+  done
+  return 0
+}
+
+# Extract the shell commands from the guide. Keyboard shortcuts such as "⌘ + T"
+# and "Ctrl + C" are not commands, so they are skipped.
+typeset -i ok=0 bad=0 skipped=0
+while IFS= read -r cmd; do
+  [[ -z $cmd ]] && continue
+  if [[ $cmd == *⌘* || $cmd == Ctrl* || $cmd == Esc ]]; then
+    skipped+=1
+    continue
+  fi
+  local msg=""
+  if msg=$(check_line "$cmd" 2>&1); then
+    ok+=1; print -r -- "OK       $cmd"
+  else
+    bad+=1; print -r -- "FAIL     $cmd  ($msg)"
+  fi
+done < <(sed -n 's/.*command: "\([^"]*\)".*/\1/p' "$GUIDE")
+
+print
+print -r -- "Checked: $((ok + bad)) · OK: $ok · failed: $bad · shortcuts skipped: $skipped"
+(( bad == 0 ))
