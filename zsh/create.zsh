@@ -32,32 +32,39 @@ _valid_name() {
 }
 
 # _pick_dir [query]: search the registered projects and folders under your
-# home directory with fzf. Prints the chosen absolute path. Esc cancels.
+# home directory with fzf. Projects show their short name; folders show a
+# short path. Prints the chosen absolute path. Esc cancels.
 _pick_dir() {
     command -v fzf >/dev/null 2>&1 || {
         print -u2 "fzf is not installed."
         return 1
     }
 
-    local query=${1:-} selected
+    local query=${1:-} selected directory
 
     selected="$(
         {
-            _project_list | cut -f2
+            _project_list | awk -F'\t' '{ printf "%s\t★ %s\n", $2, $1 }'
             if command -v fd >/dev/null 2>&1; then
                 fd --type d --max-depth 4 . "$HOME" \
                     --exclude Library --exclude Applications --exclude Backups \
                     --exclude Caches --exclude node_modules --exclude .Trash \
-                    --exclude dist --exclude build 2>/dev/null
+                    --exclude dist --exclude build 2>/dev/null |
+                awk -v home="$HOME" '{
+                    short = $0
+                    if (index($0, home) == 1) short = "~" substr($0, length(home) + 1)
+                    printf "%s\t%s\n", $0, short
+                }'
             fi
-        } | awk '!seen[$0]++' |
-        fzf --layout=reverse --height=70% --border=rounded \
-            --border-label=' Choose folder ' --border-label-pos=2 \
+        } | awk -F'\t' '!seen[$1]++' |
+        fzf --delimiter=$'\t' --with-nth=2 --layout=reverse --height=70% \
+            --border=rounded --border-label=' Choose folder ' --border-label-pos=2 \
             --prompt='folder › ' --query="$query" \
-            --preview 'ls -1A -- {} 2>/dev/null | head -40' \
+            --preview 'ls -1A -- {1} 2>/dev/null | head -40' \
             --footer='↵ Select   Esc Back'
     )" || return 1
 
+    selected="${selected%%$'\t'*}"
     [[ -n $selected ]] || return 1
     print -r -- "$selected"
 }

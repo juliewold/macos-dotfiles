@@ -59,6 +59,22 @@ const commands = [
   },
   {
     category: "navigation",
+    command: "project",
+    title: "Pick a project by its short name and go there",
+    essential: true,
+  },
+  {
+    category: "navigation",
+    command: "project -c name",
+    title: "Open a project by name in VS Code",
+  },
+  {
+    category: "navigation",
+    command: "project -f name",
+    title: "Open a project by name in Finder",
+  },
+  {
+    category: "navigation",
     command: "mkcd New folder/subfolder",
     title: "Create a folder (with subfolders) and go into it",
   },

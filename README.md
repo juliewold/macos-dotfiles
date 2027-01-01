@@ -59,6 +59,7 @@ Existing configuration files are backed up under `~/.local/state/macos-dotfiles/
 | `jdk`      | Manage the active Java version              |
 | `reload`   | Reload the shell configuration              |
 | `cdf`      | Find a folder with fzf and go there         |
+| `project`  | Go to a registered project by its short name; `-c` opens it in VS Code, `-f` in Finder |
 | `mkcd`     | Create a folder (with subfolders) and enter it |
 | `newdir`   | Create a folder without changing directory  |
 | `newfile`  | Create a file in a folder and open it in VS Code |
@@ -67,9 +68,10 @@ Existing configuration files are backed up under `~/.local/state/macos-dotfiles/
 `newfile` and `cdf` open a folder picker when you do not pass a folder. Existing
 files and folders are never overwritten.
 
-The quick menu (`Cmd + Shift + M`) also has a **Create** submenu for the same
-folder and file actions, and a **System** submenu with an overview, disk usage,
-local ports and btop.
+The quick menu (`Cmd + Shift + M`) is grouped into **Workspace** (Files, Projects,
+New file, New folder) and **Development** (Git status, Local servers, System,
+Command guide). The headings cannot be selected. **System** opens a submenu with
+an overview, disk usage and btop.
 
 Python, Java, Node.js, Bun, and VS Code are optional development tools installed separately. The development server helper uses `jq` for package.json-based projects.
 
