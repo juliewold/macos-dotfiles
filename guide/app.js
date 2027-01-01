@@ -196,6 +196,8 @@ const commands = [
     title: "Interrupt a running command",
   },
   { category: "shortcuts", command: "⌘ + T", title: "Open a new terminal tab" },
+  { category: "shortcuts", command: "⌘ + Space", title: "Open Raycast" },
+  { category: "shortcuts", command: "⌥ + Space", title: "Open Spotlight" },
   {
     category: "shortcuts",
     command: "Esc",
