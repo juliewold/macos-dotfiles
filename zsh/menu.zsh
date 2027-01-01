@@ -25,7 +25,7 @@ _menu_select() {
     local -a args
 
     rows="$(cat)"
-    height=$(( $(print -r -- "$rows" | grep -c '') + 4 ))
+    height=$(( $(print -r -- "$rows" | grep -c '') + 6 ))
     (( height > 30 )) && height=30
 
     args=(
