@@ -1,8 +1,16 @@
 
-# Format a menu item with a colored Nerd Font icon
+# Quick menu. Each row is "key<TAB>display": fzf shows the display field and
+# the key is returned. Rows show a category, an icon, a label and a short hint.
+
+# _menu_row <key> <category> <colour> <icon> <label> <hint>
 _menu_row() {
-    printf '%s\t\e[38;5;%sm%s\e[0m  %s\t%s\n' \
-        "$1" "$2" "$3" "$4" "$4"
+    printf '%s\t\e[38;5;245m%-9s\e[0m \e[38;5;%sm%s\e[0m  %-17s\e[38;5;245m%s\e[0m\n' \
+        "$1" "$2" "$3" "$4" "$5" "$6"
+}
+
+# _short_path <path>: show a path with ~ instead of the home folder
+_short_path() {
+    print -r -- "${1/#$HOME/\~}"
 }
 
 # Display an interactive selection menu
@@ -19,58 +27,69 @@ _menu_select() {
         --prompt='› ' \
         --pointer='▌' \
         --info=inline-right \
+        --exact \
+        --no-extended \
+        --tiebreak=index \
         --color=pointer:#f5e0dc,marker:#f5e0dc \
         --footer="$2"
 }
 
-# Browse registered projects
+# Actions for one project. The project is shown by its short name.
+_menu_project_actions() {
+    local directory=$1 name=$2 action
+
+    action="$(
+        {
+            _menu_row cd Project 116 $'\xef\x84\xa0' "Go to directory" "open a shell here"
+            _menu_row finder Project 223 $'\xef\x81\xbc' "Open in Finder" "show the folder"
+
+            if command -v code >/dev/null 2>&1; then
+                _menu_row vscode Project 111 $'\xee\x9c\x8c' "Open in VS Code" "edit the project"
+            fi
+
+            if command -v lazygit >/dev/null 2>&1; then
+                _menu_row git Project 216 $'\xee\x9c\xa5' "Open LazyGit" "commit and branch"
+            fi
+
+            if [[ -f $directory/package.json || -f $directory/manage.py ]]; then
+                _menu_row server Project 150 $'\xef\x88\xb3' "Start dev server" "run the app locally"
+            fi
+
+            if command -v gh >/dev/null 2>&1 &&
+                git -C "$directory" remote get-url origin 2>/dev/null | grep -q 'github.com'; then
+                _menu_row github Project 183 $'\xef\x82\x9b' "Open on GitHub" "web repository"
+            fi
+        } | _menu_select "$name" "↵ Run   Esc Back"
+    )" || return 130
+
+    case "${action%%$'\t'*}" in
+        cd) builtin cd -- "$directory" ;;
+        finder) open "$directory" ;;
+        vscode) code "$directory" ;;
+        git) (builtin cd -- "$directory" && lazygit) ;;
+        server) (builtin cd -- "$directory" && dev) ;;
+        github) (builtin cd -- "$directory" && gh repo view --web) ;;
+    esac
+}
+
+# Browse registered projects. Esc returns to the project list, and a second
+# Esc returns to the main menu.
 _menu_projects() {
-    local selected name directory display action
+    local selected directory name
 
     while true; do
         selected="$(
             while IFS=$'\t' read -r name directory; do
-                _menu_row "$directory" 147 $'\xef\x81\xbb' "$name"
+                _menu_row "$directory" Project 147 $'\xef\x81\xbb' "$name" "$(_short_path "$directory")"
             done < <(_project_list) |
                 _menu_select "Projects" "↵ Open   Esc Back"
         )" || return 130
 
-        IFS=$'\t' read -r directory display name <<< "$selected"
-        [[ -d "$directory" ]] || return 1
+        directory="${selected%%$'\t'*}"
+        [[ -d $directory ]] || return 1
+        name="$(_project_list | awk -F'\t' -v d="$directory" '$2 == d { print $1; exit }')"
 
-        action="$(
-            {
-                _menu_row cd 116 $'\xef\x84\xa0' "Go to directory"
-                _menu_row finder 223 $'\xef\x81\xbc' "Open in Finder"
-
-                if command -v code >/dev/null 2>&1; then
-                    _menu_row vscode 111 $'\xee\x9c\x8c' "Open in VS Code"
-                fi
-
-                if command -v lazygit >/dev/null 2>&1; then
-                    _menu_row git 216 $'\xee\x9c\xa5' "Open LazyGit"
-                fi
-
-                if [[ -f $directory/package.json || -f $directory/manage.py ]]; then
-                    _menu_row server 150 $'\xef\x88\xb3' "Start dev server"
-                fi
-
-                if command -v gh >/dev/null 2>&1 &&
-                    git -C "$directory" remote get-url origin 2>/dev/null | grep -q 'github.com'; then
-                    _menu_row github 183 $'\xef\x82\x9b' "Open on GitHub"
-                fi
-            } | _menu_select "$name" "↵ Open   Esc Back"
-        )" || continue
-
-        case "${action%%$'\t'*}" in
-            cd) builtin cd -- "$directory" ;;
-            finder) open "$directory" ;;
-            vscode) code "$directory" ;;
-            git) (builtin cd -- "$directory" && lazygit) ;;
-            server) (builtin cd -- "$directory" && dev) ;;
-            github) (builtin cd -- "$directory" && gh repo view --web) ;;
-        esac
-
+        _menu_project_actions "$directory" "$name" || continue
         return $?
     done
 }
@@ -81,12 +100,12 @@ _menu_create() {
 
     choice="$(
         {
-            _menu_row newdir 150 $'\xef\x81\xbc' "New folder"
-            _menu_row mkcd 116 $'\xef\x81\xbc' "New folder and go into it"
-            _menu_row newfile 111 $'\xef\x85\x9b' "New file in VS Code"
-            _menu_row find 147 $'\xef\x80\x82' "Find folder and go there"
-            _menu_row finder 223 $'\xef\x81\xbc' "Open folder in Finder"
-        } | _menu_select "Create" "↵ Open   Esc Back"
+            _menu_row newfile Create 111 $'\xef\x85\x9b' "New file" "in VS Code, pick a folder"
+            _menu_row newdir Create 150 $'\xef\x81\xbc' "New folder" "pick a folder, type a name"
+            _menu_row mkcd Create 116 $'\xef\x81\xbc' "New folder and enter" "create, then cd into it"
+            _menu_row find Create 147 $'\xef\x80\x82' "Find folder" "fuzzy search, then cd"
+            _menu_row finder Create 223 $'\xef\x81\xbc' "Open folder in Finder" "pick a folder first"
+        } | _menu_select "Create" "↵ Run   Esc Back"
     )" || return 0
 
     case "${choice%%$'\t'*}" in
@@ -110,31 +129,29 @@ _menu_create() {
     esac
 }
 
-# System tools: read-only overview, disk usage, ports and resource monitor
+# Machine tools: read-only overview, disk usage and resource monitor
 _menu_system() {
     local choice
 
     choice="$(
         {
-            _menu_row fastfetch 223 $'\xef\x82\x85' "System overview"
-            _menu_row disk 150 $'\xef\x82\xa0' "Disk usage"
-            _menu_row ports 111 $'\xef\x82\xac' "Local servers and ports"
+            _menu_row fastfetch Machine 223 $'\xef\x82\x85' "Overview" "hardware and software"
+            _menu_row disk Machine 150 $'\xef\x82\xa0' "Disk usage" "free space on /"
 
             if command -v btop >/dev/null 2>&1; then
-                _menu_row monitor 183 $'\xef\x8b\x9b' "Resource monitor (btop)"
+                _menu_row monitor Machine 183 $'\xef\x8b\x9b' "Resource monitor" "CPU, memory, processes"
             fi
-        } | _menu_select "System" "↵ Open   Esc Back"
+        } | _menu_select "System" "↵ Run   Esc Back"
     )" || return 0
 
     case "${choice%%$'\t'*}" in
         fastfetch) fastfetch ;;
         disk) df -h / ;;
-        ports) servers ;;
         monitor) btop ;;
     esac
 }
 
-# Open the main menu
+# Open the main menu, grouped as Navigate, Work, Machine and Help
 menu() {
     command -v fzf >/dev/null 2>&1 || {
         echo "fzf is not installed."
@@ -146,13 +163,14 @@ menu() {
     while true; do
         choice="$(
             {
-                _menu_row projects 147 $'\xef\x81\xbb' "Projects"
-                _menu_row files 150 $'\xef\x81\xbc' "File manager"
-                _menu_row git 216 $'\xee\x9c\xa5' "Git status"
-                _menu_row servers 111 $'\xef\x88\xb3' "Local servers"
-                _menu_row create 150 $'\xef\x81\xbc' "Create"
-                _menu_row system 223 $'\xef\x82\x85' "System"
-                _menu_row guide 183 $'\xef\x84\x9c' "Command guide"
+                _menu_row files Navigate 150 $'\xef\x81\xbc' "Files" "Yazi: browse, preview, open"
+                _menu_row find Navigate 147 $'\xef\x80\x82' "Find folder" "fuzzy search, then cd"
+                _menu_row projects Navigate 147 $'\xef\x81\xbb' "Projects" "registered projects"
+                _menu_row create Work 111 $'\xef\x81\xbc' "Create" "new file, folder or Finder"
+                _menu_row git Work 216 $'\xee\x9c\xa5' "Git status" "read-only, all projects"
+                _menu_row servers Work 111 $'\xef\x88\xb3' "Local servers" "ports in use"
+                _menu_row system Machine 223 $'\xef\x82\x85' "System" "overview, disk, monitor"
+                _menu_row guide Help 183 $'\xef\x84\x9c' "Command guide" "commands and shortcuts"
             } | _menu_select "Quick menu" "↵ Open   Esc Close"
         )" || return 0
 
@@ -166,6 +184,7 @@ menu() {
                 return "$result"
                 ;;
             files) y; return $? ;;
+            find) cdf; return $? ;;
             git) gstat; return $? ;;
             servers) servers; return $? ;;
             create) _menu_create; return $? ;;

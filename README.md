@@ -59,6 +59,7 @@ Existing configuration files are backed up under `~/.local/state/macos-dotfiles/
 | `jdk`      | Manage the active Java version              |
 | `reload`   | Reload the shell configuration              |
 | `cdf`      | Find a folder with fzf and go there         |
+| `project`  | Go to a registered project by its short name; `-c` opens it in VS Code, `-f` in Finder |
 | `mkcd`     | Create a folder (with subfolders) and enter it |
 | `newdir`   | Create a folder without changing directory  |
 | `newfile`  | Create a file in a folder and open it in VS Code |
