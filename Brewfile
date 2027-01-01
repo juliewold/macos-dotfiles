@@ -23,4 +23,5 @@ brew "yazi"
 
 # Development utilities
 brew "lazygit"
+brew "btop"
 # Install jq separately if it is not provided by macOS.

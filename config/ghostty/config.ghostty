@@ -16,3 +16,8 @@ background-opacity = 1
 # Custom keyboard shortcuts
 keybind = super+shift+m=csi:99~
 keybind = super+shift+h=csi:98~
+
+# Global quick terminal: show or hide Ghostty from anywhere.
+# Ctrl+Option+Cmd+T is free in macOS. Needs Accessibility access for Ghostty
+# (System Settings > Privacy & Security > Accessibility).
+keybind = global:ctrl+alt+super+t=toggle_quick_terminal

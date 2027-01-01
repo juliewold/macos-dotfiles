@@ -51,6 +51,33 @@ const commands = [
     command: "open .",
     title: "Open the current directory in Finder",
   },
+  {
+    category: "navigation",
+    command: "cdf",
+    title: "Find a folder with fzf and go there",
+    essential: true,
+  },
+  {
+    category: "navigation",
+    command: "mkcd New folder/subfolder",
+    title: "Create a folder (with subfolders) and go into it",
+  },
+  {
+    category: "navigation",
+    command: "newdir New folder/subfolder",
+    title: "Create a folder without changing directory",
+  },
+  {
+    category: "navigation",
+    command: "newfile -d New folder notes.md",
+    title: "Create a file in a folder and open it in VS Code",
+    essential: true,
+  },
+  {
+    category: "navigation",
+    command: "finder .",
+    title: "Open a folder in Finder",
+  },
 
   // Git
   {
@@ -169,6 +196,7 @@ const commands = [
     title: "Interrupt a running command",
   },
   { category: "shortcuts", command: "⌘ + T", title: "Open a new terminal tab" },
+  { category: "shortcuts", command: "⌥ + Space", title: "Open Raycast" },
   {
     category: "shortcuts",
     command: "Esc",

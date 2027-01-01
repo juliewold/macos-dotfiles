@@ -50,3 +50,6 @@ __pycache__/
 .vscode/
 .idea/
 *.swp
+
+# Personal Raycast scripts (contain personal paths): keep them local
+raycast/scripts/
